@@ -608,7 +608,7 @@ function selectPriceMode(mode) {
       let fixedTop = 1500;
       if (targetBtn) {
         const rect = targetBtn.getBoundingClientRect();
-        fixedTop = rect.top + document.documentElement.scrollTop - -200;
+        fixedTop = rect.top + document.documentElement.scrollTop + 150;
       }
 
       // 3. 핵심: .show() 대신 open 속성만 직접 켜서 브라우저 강제 스크롤 원천 차단!
