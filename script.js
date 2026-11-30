@@ -608,7 +608,7 @@ function selectPriceMode(mode) {
       let fixedTop = 1500;
       if (targetBtn) {
         const rect = targetBtn.getBoundingClientRect();
-        fixedTop = rect.top + document.documentElement.scrollTop - 400;
+        fixedTop = rect.top + document.documentElement.scrollTop - 200;
       }
 
       // 3. 핵심: .show() 대신 open 속성만 직접 켜서 브라우저 강제 스크롤 원천 차단!
@@ -735,15 +735,24 @@ copyEstimateButton.addEventListener("click", copyRequestText);
 copyEstimateButton.addEventListener("click", copyRequestText);
 
 function closeCommercialPopup() {
-  commercialInquiryDialog?.close();
+  const dialog = document.getElementById("commercialInquiryDialog");
+  if (dialog) {
+    dialog.removeAttribute("open");
+    dialog.style.display = "none";
+  }
   const backdrop = document.getElementById("customCommercialBackdrop");
-  if (backdrop) backdrop.style.display = "none";
+  if (backdrop) {
+    backdrop.style.display = "none";
+  }
 }
 
-closeCommercialDialogButton?.addEventListener("click", closeCommercialPopup);
-commercialInquiryDialog?.addEventListener("click", (event) => {
-  if (event.target === commercialInquiryDialog) closeCommercialPopup();
+// '확인' 버튼 또는 어두운 배경 클릭 시 무조건 닫히도록 강제 연결
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#closeCommercialDialog") || e.target.id === "customCommercialBackdrop") {
+    closeCommercialPopup();
+  }
 });
+
 
 
 /* 첫 화면 초기화 */
