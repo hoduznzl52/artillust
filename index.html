@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8e9">
+  <meta name="description" content="호끼의 일러스트 커미션">
+  <title>호끼의 일러스트 커미션</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- 페이지 로딩 화면: 강아지 이미지는 직접 넣을 수 있도록 슬롯만 비워두었습니다. -->
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="페이지를 불러오는 중입니다">
+    <div class="loader-content">
+      <div class="loader-stage" id="loaderStage">
+        <div class="loader-dog-slot" id="loaderDog" aria-hidden="true">
+          <img class="loader-dog-image" src="images/dog-character.png" alt="loading">
+        </div>
+        <div class="loader-track" aria-hidden="true">
+          <div class="loader-progress" id="loaderProgress"></div>
+        </div>
+      </div>
+      <p class="loader-label">loading<span class="loading-dots" aria-hidden="true">...</span></p>
+    </div>
+  </div>
+
+  <!-- 항상 표시되며 현재 영역을 표시하는 오른쪽 고정 메뉴 -->
+  <nav class="side-nav" id="sideNav" aria-label="빠른 메뉴" aria-hidden="true" inert>
+    <span class="side-nav-indicator" id="sideNavIndicator" aria-hidden="true"></span>
+    <a class="side-nav-link is-active" href="#top" data-side-link>TOP</a>
+    <a class="side-nav-link" href="#intro" data-side-link>INTRO</a>
+    <a class="side-nav-link" href="#gallery" data-side-link>WORKS</a>
+    <a class="side-nav-link" href="#type" data-side-link>TYPE</a>
+    <a class="side-nav-link" href="#process" data-side-link>PROCESS</a>
+    <a class="side-nav-link" href="#price" data-side-link>PRICE</a>
+    <a class="side-nav-link" href="#guide" data-side-link>GUIDE</a>
+  </nav>
+
+  <main class="wrap">
+    <!-- 인트로보다 먼저 보이는 메인 이미지 슬롯 -->
+    <section class="main-visual" id="top" aria-label="메인 이미지">
+      <div class="main-visual-frame" id="mainVisualFrame">
+        <img class="main-visual-image" src="images/main-visual.png" alt="메인 이미지">
+      </div>
+    </section>
+    <header class="hero panel" id="intro" data-nav-section>
+      <div class="hero-copy">
+        <div class="eyebrow">01 — INTRO</div>
+        <h1>호끼 작가 </h1>
+        <p class="hero-desc">
+          안녕하세요, 호끼 작가입니다! 저는 프로 일러스트레이터로써 의뢰자님의 <br>소중한 의뢰 하나하나를 정성을 다해 작업합니다.
+          캐릭터 풀일러스트를 <br>포함하여 간단한 리깅과 영상 작업, 디자인도 가능합니다. 퀄리티는 물론 빠른 속도의 마감도 가능합니다.
+          천천히 둘러보시고 문의해주시면 감사하겠습니다. <br>오늘도 행복하세요!
+        </p>
+      </div>
+      <div class="hero-art" id="heroArt">
+        <img class="sub-visual-image" src="images/sub-visual.png" alt="메인 이미지">
+      </div>
+    </header>
+
+    <section id="gallery" data-nav-section>
+      <div class="section-title">
+        <div class="en">02 — PORTFOLIO</div>
+        <h2>포트폴리오</h2>
+        <p>작품은 세 장씩 크게 표시되며, 자동으로 천천히 이동합니다. 이미지를 누르면 원본 크기로 볼 수 있습니다.</p>
+      </div>
+
+      <div class="gallery panel">
+        <div class="gallery-row">
+          <button class="arrow" id="prev" type="button" aria-label="이전 슬라이드">‹</button>
+          <div class="gallery-cards" id="galleryCards" role="region" aria-label="작품 샘플 슬라이드" aria-roledescription="carousel">
+            <div class="gallery-placeholder">작품 샘플을 등록하면 두 장씩 표시됩니다.</div>
+          </div>
+          <button class="arrow" id="next" type="button" aria-label="다음 슬라이드">›</button>
+        </div>
+        <div class="gallery-bottom">
+          <span class="gallery-counter" id="counter">01 / 07</span>
+          <label class="gallery-range-label" for="galleryRange">SLIDE</label>
+          <input class="gallery-range" id="galleryRange" type="range" min="0" max="7" step="0.01" value="0" aria-label="작품 슬라이드 위치">
+          <button class="autoplay-toggle" id="autoplayToggle" type="button" aria-pressed="false">자동재생 일시정지</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="type" data-nav-section>
+      <div class="section-title">
+        <div class="en">03 — COMMISSION TYPE</div>
+        <h2>작업 타입</h2>
+        <p>원하는 작업 범위를 선택하면 예시 이미지가 보여집니다.</p>
+      </div>
+
+      <div class="type-layout">
+        <div class="type-visual panel" id="typeVisual">
+          <div class="placeholder">작업 타입 예시 이미지를 넣어주세요<small>images/type-example.webp</small></div>
+        </div>
+        <div class="type-options">
+          <button class="type-option active" data-type="bust" type="button">
+            <span class="num">TYPE 01</span><strong>두상</strong><small>얼굴과 어깨 중심</small>
+          </button>
+          <button class="type-option" data-type="half" type="button">
+            <span class="num">TYPE 02</span><strong>반신</strong><small>허리 위까지 표현</small>
+          </button>
+          <button class="type-option" data-type="full" type="button">
+            <span class="num">TYPE 03</span><strong>전신</strong><small>발끝까지 전체 표현</small>
+          </button>
+          <div class="type-detail">
+            <strong id="typeName">두상</strong>
+            <span id="typeDescription">얼굴과 어깨 위주로 표현하는 타입입니다.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" data-nav-section>
+      <div class="section-title">
+        <div class="en">04 — PROCESS</div>
+        <h2>작업 과정</h2>
+        <p>문의부터 완성까지의 진행 순서와 신청 전 확인할 내용을 안내합니다.</p>
+      </div>
+
+      <div class="process-panel panel">
+        <ol class="process-steps" id="processSteps" aria-label="작업 진행 순서" tabindex="0" title="가로로 이동해 모든 단계를 확인할 수 있습니다."></ol>
+        <ul class="process-notices" id="processNotices" aria-label="작업 주의사항"></ul>
+      </div>
+    </section>
+
+    <section id="price" data-nav-section>
+      <div class="section-title">
+        <div class="en">05 — PRICE</div>
+        <h2>예상 견적 계산기</h2>
+        <p>의뢰자님에게 맞는 타입과 옵션을 선택해 예상 금액을 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="price-mode-switch" role="group" aria-label="이용 목적 선택">
+        <button class="price-mode-button is-active" data-price-mode="personal" type="button" aria-pressed="true">비상업용</button>
+        <button class="price-mode-button" data-price-mode="broadcast" type="button" aria-pressed="false">방송용</button>
+        <button class="price-mode-button" data-price-mode="commercial" type="button" aria-pressed="false">상업용</button>
+      </div>
+
+      <div class="calc panel" id="priceCalculator">
+        <div class="calc-controls" id="calcControls">
+          <div class="calc-field-grid">
+            <div class="field">
+              <label for="baseType">작업 타입</label>
+              <select id="baseType">
+                <option value="bust">두상</option>
+                <option value="half">반신</option>
+                <option value="full">전신</option>
+              </select>
+            </div>
+
+            <div class="field quantity-field">
+              <label id="quantityLabel">인원수</label>
+              <div class="quantity-stepper" role="group" aria-labelledby="quantityLabel">
+                <button class="quantity-step-button" id="decreaseQuantity" type="button" aria-label="인원수 줄이기" disabled>‹</button>
+                <output class="quantity-value" id="quantity" aria-live="polite" aria-atomic="true">1명</output>
+                <button class="quantity-step-button" id="increaseQuantity" type="button" aria-label="인원수 늘리기">›</button>
+              </div>
+              <small class="quantity-help">최소 1명 · 화살표로 인원수를 조절할 수 있어요.</small>
+            </div>
+          </div>
+
+          <fieldset class="field option-field">
+            <legend>추가 옵션</legend>
+            <div class="option-grid">
+              <label class="check">
+                <input type="checkbox" class="extra" value="30000" data-price="30000" data-label="배경 묘사">
+                <span>배경 묘사 (+30,000원 이상)</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" class="extra" value="15000" data-price="15000" data-label="복잡한 악세사리">
+                <span>복잡한 악세사리 (+15,000원)</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" class="extra" value="50000" data-price="50000" data-label="포트폴리오 비공개">
+                <span>포트폴리오 비공개 (+50,000원)</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" class="extra" value="30000" data-price="30000" data-label="빠른 마감">
+                <span>빠른 마감 (+30,000원)</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" class="extra" value="0" data-price="0" data-inquiry="true" data-label="간단한 리깅">
+                <span>간단한 리깅 (별도 문의)</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" class="extra" value="0" data-price="0" data-inquiry="true" data-label="기타 옵션">
+                <span>기타 옵션 (별도 문의)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field other-option-detail" id="otherOptionDetail" hidden>
+            <label for="otherOptionText">기타 옵션 상세 내용</label>
+            <textarea id="otherOptionText" rows="2" placeholder="원하시는 기타 옵션 내용을 적어주세요."></textarea>
+          </div>
+
+          <div class="field request-note-field">
+            <label for="requestNote">요청사항 / 캐릭터 자료</label>
+            <textarea id="requestNote" rows="3" placeholder="캐릭터 자료 링크, 포즈 및 구도, 분위기 등 작가에게 전달할 내용을 적어주세요."></textarea>
+          </div>
+        </div>
+
+        <div class="total" id="totalPanel">
+          <div class="total-standard" id="totalStandard">
+            <small>예상 합계</small>
+            <div class="price-display">
+              <del class="total-original-price" id="originalTotal" hidden aria-label="할인 전 금액">60,000원</del>
+              <strong id="total">60,000원</strong>
+            </div>
+            <small id="breakdown"></small>
+            <p class="hint" id="estimateNotice">※ 비상업용과 방송용은 선택한 이용 목적에 따라 가격이 적용됩니다.</p>
+            <button class="copy-request-button" id="copyEstimate" type="button">양식 복사</button>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <dialog class="commercial-inquiry-dialog" id="commercialInquiryDialog" aria-labelledby="commercialInquiryTitle">
+        <div class="commercial-inquiry-content">
+          <small>COMMERCIAL</small>
+          <h3 id="commercialInquiryTitle">상업용 의뢰는 별도 문의 부탁드립니다.</h3>
+          <button class="commercial-inquiry-close" id="closeCommercialDialog" type="button">확인</button>
+        </div>
+      </dialog>
+    </section>
+
+    <section id="guide" data-nav-section>
+      <div class="section-title">
+        <div class="en">06 — INFORMATION</div>
+        <h2>FAQ &amp; 주의사항</h2>
+        <p>자주 묻는 질문과 주의사항을 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="faq panel">
+        <details>
+          <summary>어떤 범위부터 방송용 의뢰인가요?</summary>
+          <p>SNS 게시 등의 용도로는 비상업용 가격을 책정하지만, 방송중에 사용될 시엔 방송용 의뢰 가격을 책정하고 있습니다.</p>
+        </details>
+        <details>
+          <summary>작업물의 저작권은 누구에게 있나요?</summary>
+          <p>저작재산권을 양도하는 상업용 작업물이 아닌 경우엔 기본적으로 저작권은 작가 본인에게 있습니다.</p>
+        </details>
+        <details>
+          <summary>상업적 이용이 가능한가요?</summary>
+          <p>수익화·굿즈 등 사용 범위와 목적을 문의해주시면 가격 협의 후 상업적 이용을 허용하고 있습니다.</p>
+        </details>
+        <details>
+          <summary>2차 수정이나 배포가 가능한가요?</summary>
+          <p>작업물 수령 후 임의로 수정하거나 무단 배포 및 AI에 학습시키는 행위를 일체 금지하고 있습니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>Hokki · Walnut &amp; Autumn LD Commission</footer>
+  </main>
+
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="작품 크게 보기" aria-hidden="true">
+    <button class="lightbox-close" id="closeLightbox" type="button" aria-label="닫기">닫기 ✕</button>
+    <div class="lightbox-loading" id="lightboxLoading">이미지를 불러오는 중...</div>
+    <img id="lightboxImage" alt="확대된 작품" decoding="async">
+  </div>
+</body>
+</html>
