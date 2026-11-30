@@ -592,16 +592,27 @@ function selectPriceMode(mode) {
   if (!PURPOSE_LABELS[mode]) return;
   if (mode === "commercial") {
     if (commercialInquiryDialog && !commercialInquiryDialog.open) {
-      // 1. showModal() 대신 일반 show()를 써서 브라우저가 스크롤을 위로 강제 이동시키는 것을 막음
+      // 1. 어두운 배경 생성 및 화면 전체에 깔기
+      let backdrop = document.getElementById("customCommercialBackdrop");
+      if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.id = "customCommercialBackdrop";
+        backdrop.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:999; backdrop-filter:blur(2px);";
+        backdrop.addEventListener("click", () => closeCommercialPopup());
+        document.body.appendChild(backdrop);
+      }
+      backdrop.style.display = "block";
+
+      // 2. 팝업 열기
       commercialInquiryDialog.show();
 
-      // 2. 현재 클릭한 버튼(또는 가격표 영역) 바로 근처로 팝업창 위치 이동
+      // 3. 팝업 위치를 버튼보다 훨씬 위쪽(btnTop - 220)으로 올리기
       const activeBtn = document.activeElement;
       if (activeBtn) {
         const rect = activeBtn.getBoundingClientRect();
         const btnTop = rect.top + window.scrollY;
         commercialInquiryDialog.style.position = "absolute";
-        commercialInquiryDialog.style.top = Math.max(40, btnTop - 100) + "px";
+        commercialInquiryDialog.style.top = Math.max(40, btnTop - 220) + "260px"; // ← 220 숫자를 키울수록 더 위로 올라갑니다
         commercialInquiryDialog.style.left = "0";
         commercialInquiryDialog.style.right = "0";
         commercialInquiryDialog.style.margin = "0 auto";
@@ -610,6 +621,7 @@ function selectPriceMode(mode) {
     }
     return;
   }
+
 
   selectedPriceMode = mode;
 
@@ -715,10 +727,19 @@ async function copyRequestText() {
 }
 
 copyEstimateButton.addEventListener("click", copyRequestText);
-closeCommercialDialogButton?.addEventListener("click", () => commercialInquiryDialog?.close());
+copyEstimateButton.addEventListener("click", copyRequestText);
+
+function closeCommercialPopup() {
+  commercialInquiryDialog?.close();
+  const backdrop = document.getElementById("customCommercialBackdrop");
+  if (backdrop) backdrop.style.display = "none";
+}
+
+closeCommercialDialogButton?.addEventListener("click", closeCommercialPopup);
 commercialInquiryDialog?.addEventListener("click", (event) => {
-  if (event.target === commercialInquiryDialog) commercialInquiryDialog.close();
+  if (event.target === commercialInquiryDialog) closeCommercialPopup();
 });
+
 
 /* 첫 화면 초기화 */
 updateQuantityDisplay();
