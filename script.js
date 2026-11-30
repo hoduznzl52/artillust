@@ -432,7 +432,7 @@ function closeLightbox() {
   lightboxLoading.classList.remove("hidden");
   lightboxLoading.textContent = "이미지를 불러오는 중...";
 
-  if (lastFocusedCard && document.contains(lastFocusedCard)) lastFocusedCard.focus();
+  //if (lastFocusedCard && document.contains(lastFocusedCard)) lastFocusedCard.focus();
 }
 
 closeLightboxButton.addEventListener("click", closeLightbox);
