@@ -592,7 +592,21 @@ function selectPriceMode(mode) {
   if (!PURPOSE_LABELS[mode]) return;
   if (mode === "commercial") {
     if (commercialInquiryDialog && !commercialInquiryDialog.open) {
-      commercialInquiryDialog.showModal();
+      // 1. showModal() 대신 일반 show()를 써서 브라우저가 스크롤을 위로 강제 이동시키는 것을 막음
+      commercialInquiryDialog.show();
+
+      // 2. 현재 클릭한 버튼(또는 가격표 영역) 바로 근처로 팝업창 위치 이동
+      const activeBtn = document.activeElement;
+      if (activeBtn) {
+        const rect = activeBtn.getBoundingClientRect();
+        const btnTop = rect.top + window.scrollY;
+        commercialInquiryDialog.style.position = "absolute";
+        commercialInquiryDialog.style.top = Math.max(40, btnTop - 100) + "px";
+        commercialInquiryDialog.style.left = "0";
+        commercialInquiryDialog.style.right = "0";
+        commercialInquiryDialog.style.margin = "0 auto";
+        commercialInquiryDialog.style.zIndex = "1000";
+      }
     }
     return;
   }
