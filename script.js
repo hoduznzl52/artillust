@@ -227,12 +227,15 @@ function createGalleryCard(sample, sampleIndex, isClone = false) {
   }, { once: true });
 
   card.append(image, fallback);
-  card.addEventListener("click", (e) => {
+card.addEventListener("click", () => {
   lastFocusedCard = galleryTrack?.querySelector(`.gallery-card:not(.is-clone)[data-sample-index="${sampleIndex}"]`) || card;
   openLightbox(sample.full || sample.thumb);
 
-  // ▼ 클릭한 위치(e.pageY) 근처로 팝업 이미지와 닫기 버튼 위치 이동
-  const targetTop = Math.max(40, e.pageY - 300);
+  // ▼ 마우스 클릭 지점이 아닌 '카드(또는 갤러리)의 고정된 위치'를 기준으로 계산
+  const rect = card.getBoundingClientRect();
+  const cardTop = rect.top + window.scrollY; 
+  const targetTop = Math.max(40, cardTop - 150);
+
   const lb = document.getElementById("lightbox");
   if (lb) {
     const img = lb.querySelector("img");
