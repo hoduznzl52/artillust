@@ -609,7 +609,7 @@ function selectPriceMode(mode) {
       if (targetBtn) {
         // 화면 스크롤과 무관하게 문서 맨 위에서부터의 고정 거리를 계산
         const rect = targetBtn.getBoundingClientRect();
-        fixedTop = rect.top + document.documentElement.scrollTop - 220;
+        fixedTop = rect.top + document.documentElement.scrollTop - 300;
       }
 
       // 3. 팝업 열기 및 고정 위치 적용
