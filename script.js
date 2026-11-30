@@ -590,8 +590,8 @@ function calculatePrice() {
 
 function selectPriceMode(mode) {
   if (!PURPOSE_LABELS[mode]) return;
-      if (mode === "commercial") {
-    if (commercialInquiryDialog && !commercialInquiryDialog.open) {
+    if (mode === "commercial") {
+    if (commercialInquiryDialog && !commercialInquiryDialog.hasAttribute("open")) {
       // 1. 어두운 배경 띄우기
       let backdrop = document.getElementById("customCommercialBackdrop");
       if (!backdrop) {
@@ -603,20 +603,17 @@ function selectPriceMode(mode) {
       }
       backdrop.style.display = "block";
 
-      // 2. 버튼 위치 계산 (안내문구를 아까보다 아래로 내리기 위해 -220을 -60으로 수정)
+      // 2. 버튼 위치 계산
       const targetBtn = document.querySelector('[data-mode="commercial"], [data-purpose="commercial"]') || document.activeElement;
       let fixedTop = 1500;
       if (targetBtn) {
         const rect = targetBtn.getBoundingClientRect();
-        fixedTop = rect.top + document.documentElement.scrollTop - 60; // ← 숫자를 키울수록 안내문구가 아래로 내려갑니다
+        fixedTop = rect.top + document.documentElement.scrollTop - 200;
       }
 
-      // 3. 팝업 열기 및 고정 위치 적용
-      commercialInquiryDialog.show();
-      
-      // ▼ 핵심: 브라우저가 확인 버튼에 포커스를 잡으면서 화면을 아래로 끌어내리는 현상 차단!
-      document.activeElement?.blur();
-
+      // 3. 핵심: .show() 대신 open 속성만 직접 켜서 브라우저 강제 스크롤 원천 차단!
+      commercialInquiryDialog.setAttribute("open", "");
+      commercialInquiryDialog.style.display = "block";
       commercialInquiryDialog.style.position = "absolute";
       commercialInquiryDialog.style.top = Math.max(40, fixedTop) + "px";
       commercialInquiryDialog.style.bottom = "auto";
