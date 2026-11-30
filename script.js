@@ -227,11 +227,24 @@ function createGalleryCard(sample, sampleIndex, isClone = false) {
   }, { once: true });
 
   card.append(image, fallback);
-  card.addEventListener("click", () => {
-    lastFocusedCard = galleryTrack?.querySelector(`.gallery-card:not(.is-clone)[data-sample-index="${sampleIndex}"]`) || card;
-    openLightbox(sample.full || sample.thumb);
-  });
-  return card;
+  card.addEventListener("click", (e) => {
+  lastFocusedCard = galleryTrack?.querySelector(`.gallery-card:not(.is-clone)[data-sample-index="${sampleIndex}"]`) || card;
+  openLightbox(sample.full || sample.thumb);
+
+  // ▼ 클릭한 위치(e.pageY) 근처로 팝업 이미지와 닫기 버튼 위치 이동
+  const targetTop = Math.max(40, e.pageY - 300);
+  const lb = document.getElementById("lightbox");
+  if (lb) {
+    const img = lb.querySelector("img");
+    const closeBtn = lb.querySelector(".lightbox-close");
+    const loading = lb.querySelector(".lightbox-loading");
+    if (img) img.style.top = targetTop + "px";
+    if (closeBtn) closeBtn.style.top = (targetTop - 15) + "px";
+    if (loading) loading.style.top = (targetTop + 150) + "px";
+  }
+});
+return card;
+
 }
 
 function readGalleryMetrics() {
