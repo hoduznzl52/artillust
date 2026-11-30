@@ -293,20 +293,22 @@ section { margin: 34px 0 64px; }
   inset: 0;
   z-index: 1000;
   display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
+  /* 배경은 전체를 덮되, 안쪽 요소는 우리가 지정한 좌표에 띄우기 위해 block으로 변경 */
   background: rgba(0, 0, 0, .94);
   backdrop-filter: blur(3px);
-  transform:translateY(-1500px);
 }
 
-.lightbox.open { display: flex; }
+.lightbox.open { 
+  display: block; 
+}
 
 .lightbox img {
   display: none;
-  max-width: 94vw;
-  max-height: 92vh;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%); /* 가로 중앙 정렬 */
+  max-width: 90%;
+  max-height: 800px; /* 92vh 대신 고정 최대 높이 지정 (vh를 쓰면 5000px만큼 커짐!) */
   width: auto;
   height: auto;
   object-fit: contain;
@@ -317,24 +319,26 @@ section { margin: 34px 0 64px; }
 
 .lightbox-close {
   position: absolute;
-  top: 20px;
   right: 22px;
+  /* top 위치는 JS에서 이미지 위치에 맞춰 자동으로 잡아줌 */
   padding: 10px 16px;
   border: 0;
   border-radius: 99px;
   background: rgba(255, 255, 255, .95);
   color: #4b3827;
   font-weight: 700;
+  z-index: 1001;
 }
 
 .lightbox-loading {
   position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   color: #fff;
   font-size: 14px;
 }
 
 .lightbox-loading.hidden { display: none; }
-
 /* 작업 타입 */
 .type-layout {
   display: grid;
