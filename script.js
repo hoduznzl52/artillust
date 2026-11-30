@@ -605,7 +605,7 @@ function selectPriceMode(mode) {
 
       // 2. '상업용' 버튼의 실제 페이지 내 절대 위치(offsetTop)를 기준으로 계산 (클릭할 때마다 변하지 않음)
       const targetBtn = document.querySelector('[data-mode="commercial"], [data-purpose="commercial"]') || document.activeElement;
-      let fixedTop = 1500; // 기본값
+      let fixedTop = 1700; // 기본값
       if (targetBtn) {
         // 화면 스크롤과 무관하게 문서 맨 위에서부터의 고정 거리를 계산
         const rect = targetBtn.getBoundingClientRect();
