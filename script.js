@@ -590,9 +590,9 @@ function calculatePrice() {
 
 function selectPriceMode(mode) {
   if (!PURPOSE_LABELS[mode]) return;
-  if (mode === "commercial") {
+    if (mode === "commercial") {
     if (commercialInquiryDialog && !commercialInquiryDialog.open) {
-      // 1. 어두운 배경 생성 및 화면 전체에 깔기
+      // 1. 어두운 배경 띄우기
       let backdrop = document.getElementById("customCommercialBackdrop");
       if (!backdrop) {
         backdrop = document.createElement("div");
@@ -603,24 +603,28 @@ function selectPriceMode(mode) {
       }
       backdrop.style.display = "block";
 
-      // 2. 팝업 열기
-      commercialInquiryDialog.show();
-
-      // 3. 팝업 위치를 버튼보다 훨씬 위쪽(btnTop - 220)으로 올리기
-      const activeBtn = document.activeElement;
-      if (activeBtn) {
-        const rect = activeBtn.getBoundingClientRect();
-        const btnTop = rect.top + window.scrollY;
-        commercialInquiryDialog.style.position = "absolute";
-        commercialInquiryDialog.style.top = Math.max(40, btnTop - 220) + "260px"; // ← 220 숫자를 키울수록 더 위로 올라갑니다
-        commercialInquiryDialog.style.left = "0";
-        commercialInquiryDialog.style.right = "0";
-        commercialInquiryDialog.style.margin = "0 auto";
-        commercialInquiryDialog.style.zIndex = "1000";
+      // 2. '상업용' 버튼의 실제 페이지 내 절대 위치(offsetTop)를 기준으로 계산 (클릭할 때마다 변하지 않음)
+      const targetBtn = document.querySelector('[data-mode="commercial"], [data-purpose="commercial"]') || document.activeElement;
+      let fixedTop = 1500; // 기본값
+      if (targetBtn) {
+        // 화면 스크롤과 무관하게 문서 맨 위에서부터의 고정 거리를 계산
+        const rect = targetBtn.getBoundingClientRect();
+        fixedTop = rect.top + document.documentElement.scrollTop - 220;
       }
+
+      // 3. 팝업 열기 및 고정 위치 적용
+      commercialInquiryDialog.show();
+      commercialInquiryDialog.style.position = "absolute";
+      commercialInquiryDialog.style.top = Math.max(40, fixedTop) + "px";
+      commercialInquiryDialog.style.bottom = "auto"; // 기본 dialog의 아래쪽 고정 해제
+      commercialInquiryDialog.style.left = "0";
+      commercialInquiryDialog.style.right = "0";
+      commercialInquiryDialog.style.margin = "0 auto";
+      commercialInquiryDialog.style.zIndex = "1000";
     }
     return;
   }
+
 
 
   selectedPriceMode = mode;
