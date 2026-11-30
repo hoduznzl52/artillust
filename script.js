@@ -46,7 +46,7 @@ const SITE_CONFIG = {
   // 인원 할인과 추가 옵션은 아래 계산 로직에서 별도로 적용합니다.
   pricesByPurpose: {
     personal: { bust: 60000, half: 80000, full: 120000 },
-    broadcast: { bust: 108000, half: 144000, full: 216000 }
+    broadcast: { bust: 90000, half: 120000, full: 200000 }
   },
 
   typeInfo: {
