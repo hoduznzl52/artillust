@@ -24,7 +24,7 @@ const SITE_CONFIG = {
     // thumb는 가벼운 썸네일, full은 클릭했을 때 열리는 고화질 원본입니다.
     { thumb: "images/thumbs/sample-01.png", full: "images/originals/sample-01.png", alt: "작품 샘플 1" },
     { thumb: "images/thumbs/sample-02.png", full: "images/originals/sample-02.png", alt: "작품 샘플 2" },
-    { thumb: "images/thumbs/sample-03-new.png", full: "images/originals/sample-03-new.png", alt: "작품 샘플 3" },
+    { thumb: "images/thumbs/sample-033.png", full: "images/originals/sample-033.png", alt: "작품 샘플 3" },
     { thumb: "images/thumbs/sample-04.png", full: "images/originals/sample-04.png", alt: "작품 샘플 4" },
     { thumb: "images/thumbs/sample-05.png", full: "images/originals/sample-05.png", alt: "작품 샘플 5" },
     { thumb: "images/thumbs/sample-06.png", full: "images/originals/sample-06.png", alt: "작품 샘플 6" },
