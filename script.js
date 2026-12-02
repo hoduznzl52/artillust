@@ -22,13 +22,13 @@ const SITE_CONFIG = {
   samples: [
     // 아래 파일명으로 이미지를 넣으면 작품 샘플 7장이 자동으로 연결됩니다.
     // thumb는 가벼운 썸네일, full은 클릭했을 때 열리는 고화질 원본입니다.
-    { thumb: "images/thumbs/sample-01.webp", full: "images/originals/sample-01.png", alt: "작품 샘플 1" },
-    { thumb: "images/thumbs/sample-02.webp", full: "images/originals/sample-02.png", alt: "작품 샘플 2" },
-    { thumb: "images/thumbs/sample-03.webp", full: "images/originals/sample-03.png", alt: "작품 샘플 3" },
-    { thumb: "images/thumbs/sample-04.webp", full: "images/originals/sample-04.png", alt: "작품 샘플 4" },
-    { thumb: "images/thumbs/sample-05.webp", full: "images/originals/sample-05.png", alt: "작품 샘플 5" },
-    { thumb: "images/thumbs/sample-06.webp", full: "images/originals/sample-06.png", alt: "작품 샘플 6" },
-    { thumb: "images/thumbs/sample-07.webp", full: "images/originals/sample-07.png", alt: "작품 샘플 7" },
+    { thumb: "images/thumbs/sample-01.png", full: "images/originals/sample-01.png", alt: "작품 샘플 1" },
+    { thumb: "images/thumbs/sample-02.png", full: "images/originals/sample-02.png", alt: "작품 샘플 2" },
+    { thumb: "images/thumbs/sample-03.png", full: "images/originals/sample-03.png", alt: "작품 샘플 3" },
+    { thumb: "images/thumbs/sample-04.png", full: "images/originals/sample-04.png", alt: "작품 샘플 4" },
+    { thumb: "images/thumbs/sample-05.png", full: "images/originals/sample-05.png", alt: "작품 샘플 5" },
+    { thumb: "images/thumbs/sample-06.png", full: "images/originals/sample-06.png", alt: "작품 샘플 6" },
+    { thumb: "images/thumbs/sample-07.png", full: "images/originals/sample-07.png", alt: "작품 샘플 7" },
   ],
 
   // 작업 타입 기본 이미지. 타입을 선택하지 않았을 때 처음 보이는 이미지입니다.
